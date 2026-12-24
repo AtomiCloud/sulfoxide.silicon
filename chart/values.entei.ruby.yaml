@@ -21,6 +21,8 @@ apps:
   # done
   target-allocator:
     spec:
+      # the operator must let go before the collector is pruned
+      managementState: unmanaged
       mode: statefulset
       replicas: 1
       resources:
@@ -49,6 +51,8 @@ apps:
   kubelet-stats:
     collector: kubelet-stats-node-ip.yaml
     spec:
+      # the operator must let go before the collector is pruned
+      managementState: unmanaged
       mode: daemonset
       resources:
         limits:
