@@ -20,6 +20,8 @@ apps:
 
   # done
   target-allocator:
+    # off to save node memory on the host
+    enable: false
     spec:
       # the operator must let go before the collector is pruned
       managementState: unmanaged
@@ -49,6 +51,8 @@ apps:
         <<: *tags
 
   kubelet-stats:
+    # off to save node memory on the host
+    enable: false
     collector: kubelet-stats-node-ip.yaml
     spec:
       # the operator must let go before the collector is pruned
