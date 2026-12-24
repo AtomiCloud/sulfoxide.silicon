@@ -38,7 +38,8 @@ apps:
         <<: *tags
 
   otlp:
-    # step 1 of 2: the operator lets go before the collector is turned off
+    # off to save node memory on the host
+    enable: false
     spec:
       managementState: unmanaged
       mode: daemonset
