@@ -25,6 +25,8 @@ apps:
     enable: false
 
   target-allocator:
+    # off to save node memory in the staging landscape
+    enable: false
     spec:
       # the operator must let go before the collector is pruned
       managementState: unmanaged
@@ -41,6 +43,8 @@ apps:
         <<: *tags
 
   kubelet-stats:
+    # off to save node memory in the staging landscape
+    enable: false
     spec:
       # the operator must let go before the collector is pruned
       managementState: unmanaged
@@ -56,6 +60,8 @@ apps:
         <<: *tags
 
   k8s-cluster:
+    # off to save node memory in the staging landscape
+    enable: false
     collector: k8s-cluster.yaml
     spec:
       # the operator must let go before the collector is pruned
