@@ -38,7 +38,9 @@ apps:
         <<: *tags
 
   otlp:
+    # step 1 of 2: the operator lets go before the collector is turned off
     spec:
+      managementState: unmanaged
       mode: daemonset
       resources:
         limits:
